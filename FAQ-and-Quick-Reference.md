@@ -1,0 +1,16 @@
+# FAQ and Quick Reference
+
+## k8s
+- Logs are in `/cinder/dqmsquare/log`. Contains `server.log` (web server), `robber1.log` (logs from `grabber.py` for production) and `robber2.log` (logs from `grabber.py` for playback machines).
+- Code is in `/dqmsquare_mirror`.
+- Useful aliases:
+ ```bash
+ alias ll='ls -alF --color=auto'
+ alias k='kubectl'
+ alias kpods="kubectl get pods -n dqm"
+ alias kdpods="kubectl describe pods -n dqm"
+ alias klogs="kubectl logs -n dqm -f"
+ alias kpvc="kubectl get pvc -n dqm"
+ alias kclusters="kubectl config get-clusters"
+ alias kexec="kubectl exec -n dqm -it"  # To run: kexec <pod name> -- bash
+ ```
