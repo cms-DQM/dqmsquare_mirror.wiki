@@ -18,10 +18,10 @@
     4. Note the SHA256 digest when the push is successful.
 1. On LXPLUS:
     1. 
-    ```bash
-    export OS_TOKEN=$(openstack token issue -c id -f value)
-    export KUBECONFIG=$PWD/users_config/config.test4/config.cmsweb-test4
-    ```
+        ```bash
+        export OS_TOKEN=$(openstack token issue -c id -f value)
+        export KUBECONFIG=$PWD/users_config/config.test4/config.cmsweb-test4
+        ```
     2. TODO
     
 TODOTODOTODOTODOTODOTODOTODO
