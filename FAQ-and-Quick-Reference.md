@@ -15,13 +15,4 @@
  alias kexec="kubectl exec -n dqm -it"  # To run: kexec <pod name> -- bash
  ```
 - [LXPLUS8] To redeploy from the latest image:
-    1. Build and push docker image to CERN registry. Note the sha256 digest.
-    2. Clone [`CMSKubernetes`](https://github.com/dmwm/CMSKubernetes) in LXPLUS8. 
-    3. Edit `CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml` and edit `spec->template->spec->containers->image` to something like `registry.cern.ch/cmsweb/dqmsquare_mirror@sha256:<sha256>`
-    4. 
-    ```bash
-    kubectl delete -f CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml
-    sleep 40
-    kubectl apply -f CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml
-    ```
-
+  See [Deployment Instructions](../Deployment-Instructions).
