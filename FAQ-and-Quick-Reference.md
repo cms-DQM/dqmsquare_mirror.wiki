@@ -24,3 +24,5 @@
 - [LXPLUS8] To redeploy from the latest image:
   
   See [Deployment Instructions](../Deployment-Instructions).
+- When running `kubectl delete -f CMSKubernetes/kubernetes/cmsweb/storages/cinder-storage-dqmgui.yaml` to delete the PVC, it just sits there??
+    - Run `kubectl get pvc -n dqm` to get the pvc name and then run `kubectl patch pvc <pvc-name> -n dqm -p '{"metadata":{"finalizers":null}}'`
