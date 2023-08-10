@@ -33,6 +33,12 @@
             2. Remove any `cpio1` related entry under `metadata`->`annotations`.
             3. `spec`->`storageClassName: standard`
             4. `spec`->`resources`->`requests`->`storage: 20Gi` Should be enough.
+    5. Create a PVC (Permanent Volume Claim) using the `incder-storage-dqmgui.yaml` by running `kubectl apply -f CMSKubernetes/kubernetes/cmsweb/storages/cinder-storage-dqmgui.yaml`
+    4. Create a file named `k8_secret.yaml` with the contents of [`k8_secret.yaml`](https://github.com/cms-DQM/dqmsquare_mirror/blob/master/k8_secret.yaml). 
+        1. For each key-value pair under `data`, replace each value with its `base64`-encoded equivalent by running it through `echo -n <value> | base64` (e.g. `production` should result in `cHJvZHVjdGlvbg==` so, in `k8_secret.yaml` write: `ENV: cHJvZHVjdGlvbg==`) (TODO: check if there is a script for that in `CMSKubernetes`).
+  
+    99. Check, with `kubectl get pods -n dqm | grep dqm-square-mirror`, if there are any running pods. If yes, delete the existing deployment by running: `kubectl delete -f CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`
+    99. 
     
 TODOTODOTODOTODOTODOTODOTODO
 
