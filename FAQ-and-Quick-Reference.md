@@ -1,8 +1,15 @@
 # FAQ and Quick Reference
 
-## k8s
-- Logs are in `/cinder/dqmsquare/log`. Contains `server.log` (web server), `robber1.log` (logs from `grabber.py` for production) and `robber2.log` (logs from `grabber.py` for playback machines).
-- Code is in `/dqmsquare_mirror`.
+## k8s deployment
+- Where can I find the logs?
+    - `/cinder/dqmsquare/log` contains: 
+        1. `server.log` (web server)
+        2. `robber1.log` (logs from `grabber.py` for production)
+        3. `robber2.log` (logs from `grabber.py` for playback machines).
+- Are logs persisting?
+    - Yes, as the `/cinder/dqmsquare` claim is permanent storage, and is reused after redeployment. It's also where the Database is stored (TODO: Use DBoD instead!).
+- Where is the source code?
+    - It's in `/dqmsquare_mirror`.
 - Useful aliases:
  ```bash
  alias ll='ls -alF --color=auto'
@@ -15,4 +22,5 @@
  alias kexec="kubectl exec -n dqm -it"  # To run: kexec <pod name> -- bash
  ```
 - [LXPLUS8] To redeploy from the latest image:
+  
   See [Deployment Instructions](../Deployment-Instructions).
