@@ -22,9 +22,9 @@
     export OS_TOKEN=$(openstack token issue -c id -f value)
     export KUBECONFIG=$PWD/users_config/config.test4/config.cmsweb-test4
     ```
-    2. Edit the file `CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`: 
-        1. `spec`->`template`->`spec`->`containers`->`image` to be `registry.cern.ch/cmsweb/dqmsquare_mirror@sha256:<SHA256 you noted earlier>`.
-    3. Edit the file `CMSKubernetes/kubernetes/cmsweb/storages/cinder-storage-dqmgui.yaml`:
+    2. Edit the file that defines the k8s service, `CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`: 
+        1. `spec`->`template`->`spec`->`containers`->`image` to be `registry.cern.ch/cmsweb/dqmsquare_mirror@sha256:<SHA256 you noted earlier>`. This will tell the Service which image to use.
+    3. Edit the file `CMSKubernetes/kubernetes/cmsweb/storages/cinder-storage-dqmgui.yaml` to configure the PVC (Persistent Volume Claim):
         1. Under `kind: StorageClass`:
             1. `metadata`->`name: standard`
             2. `metadata`->`namespace: dqmgui`
@@ -33,12 +33,11 @@
             2. Remove any `cpio1` related entry under `metadata`->`annotations`.
             3. `spec`->`storageClassName: standard`
             4. `spec`->`resources`->`requests`->`storage: 20Gi` Should be enough.
-    5. Create a PVC (Permanent Volume Claim) using the `cinder-storage-dqmgui.yaml` file by running `kubectl apply -f CMSKubernetes/kubernetes/cmsweb/storages/cinder-storage-dqmgui.yaml`
-    4. Create a file named `k8_secret.yaml` with the contents of [`k8_secret.yaml`](https://github.com/cms-DQM/dqmsquare_mirror/blob/master/k8_secret.yaml). 
+    4. Claim the PVC using the `cinder-storage-dqmgui.yaml` file by running `kubectl apply -f CMSKubernetes/kubernetes/cmsweb/storages/cinder-storage-dqmgui.yaml`
+    5. Create a file named `k8_secret.yaml` with the contents of [`k8_secret.yaml`](https://github.com/cms-DQM/dqmsquare_mirror/blob/master/k8_secret.yaml). It will store all the environment variables and secrets to pass to the container. 
         1. For each key-value pair under `data`, replace each value with its `base64`-encoded equivalent by running it through `echo -n <value> | base64` (e.g. `production` should result in `cHJvZHVjdGlvbg==` so, in `k8_secret.yaml` write: `ENV: cHJvZHVjdGlvbg==`) (TODO: check if there is a script for that in `CMSKubernetes`).
-  
-    99. Check, with `kubectl get pods -n dqm | grep dqm-square-mirror`, if there are any running pods. If yes, delete the existing deployment by running: `kubectl delete -f CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`
-    99. Run the service deployment by running `kubectl apply -f CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`
+    6. Check, with `kubectl get pods -n dqm | grep dqm-square-mirror`, if there are any running pods. If yes, delete the existing service by running: `kubectl delete -f CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`
+    7. Run the service deployment by running `kubectl apply -f CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`. The service should now be deployed on https://cmsweb-test4.cern.ch/dqm/dqm-square-k8/.
     
 
     
