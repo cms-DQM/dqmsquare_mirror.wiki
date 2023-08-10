@@ -7,8 +7,8 @@
 - An LXPLUS8 session.
 - Access to the `dqm` CMSWEB kubernetes namespace (contact CMSWEB operators).
 - Subscription to the [Cloud Service](https://clouddocs.web.cern.ch/tutorial_using_a_browser/subscribe_to_the_cloud_service.html).
-- [This repository](https://gitlab.cern.ch/cmsweb-k8s/users_config) cloned into your LXPLUS home folder.
-- [This other repository](https://github.com/dmwm/CMSKubernetes/) also cloned into your LXPLUS home folder.
+- [The `users_config` repository repository](https://gitlab.cern.ch/cmsweb-k8s/users_config) cloned into your LXPLUS home folder.
+- [The `CMSKubernetes` repository](https://github.com/dmwm/CMSKubernetes/) also cloned into your LXPLUS home folder.
 
 ### Procedure for deploying on `test4` (DQM) cluster:
 1. On your own computer:
@@ -16,14 +16,23 @@
     2. `sudo docker build -t registry.cern.ch/cmsweb/dqmsquare_mirror:<version tag> dqmsquare_mirror`
     3. `sudo docker push registry.cern.ch/cmsweb/dqmsquare_mirror:<version tag>`
     4. Note the SHA256 digest when the push is successful.
-1. On LXPLUS:
-
-    1. 
+1. On `lxplus8`:
+    1. Get an openstack token and configure `kubectl` with the appropriate file:
     ```bash
     export OS_TOKEN=$(openstack token issue -c id -f value)
     export KUBECONFIG=$PWD/users_config/config.test4/config.cmsweb-test4
     ```
-    2. TODO
+    2. Edit the file `CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`: 
+        1. `spec`->`template`->`spec`->`containers`->`image` to be `registry.cern.ch/cmsweb/dqmsquare_mirror@sha256:<SHA256 you noted earlier>`.
+    3. Edit the file `CMSKubernetes/kubernetes/cmsweb/storages/cinder-storage-dqmgui.yaml`:
+        1. Under `kind: StorageClass`:
+            1. `metadata`->`name: standard`
+            2. `metadata`->`namespace: dqmgui`
+        2. Under `kind: PersistentVolumeClaim`:
+            1. `metadata`->`name: dqmgui`
+            2. Remove any `cpio1` related entry under `metadata`->`annotations`.
+            3. `spec`->`storageClassName: standard`
+            4. `spec`->`resources`->`requests`->`storage: 20Gi` Should be enough.
     
 TODOTODOTODOTODOTODOTODOTODO
 
