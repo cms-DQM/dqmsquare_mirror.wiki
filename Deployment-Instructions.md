@@ -7,7 +7,7 @@
 - An LXPLUS8 session.
 - Access to the `dqm` CMSWEB kubernetes namespace (contact CMSWEB operators).
 - Subscription to the [Cloud Service](https://clouddocs.web.cern.ch/tutorial_using_a_browser/subscribe_to_the_cloud_service.html).
-- [The `users_config` repository repository](https://gitlab.cern.ch/cmsweb-k8s/users_config) cloned into your LXPLUS home folder.
+- [The `users_config` repository](https://gitlab.cern.ch/cmsweb-k8s/users_config) cloned into your LXPLUS home folder.
 - [The `CMSKubernetes` repository](https://github.com/dmwm/CMSKubernetes/) also cloned into your LXPLUS home folder.
 
 ### Procedure for deploying on `test4` (DQM) cluster:
