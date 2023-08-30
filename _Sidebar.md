@@ -5,6 +5,8 @@
 
 ## Technical Implementation
 
+- [Database Structure](./Database-Structure)
+
 ## Developing
 
 ## Deploying
