@@ -7,6 +7,7 @@
 
 ## Technical Implementation
 - [Overview](./Overview)
+- [Project Architecture](./Project-Architecture)
 - [Configuration](./Configuration)
 - [Database Structure](./Database-Structure)
 
