@@ -5,6 +5,7 @@
 
 ## Technical Implementation
 
+- [Configuration](./Configuration)
 - [Database Structure](./Database-Structure)
 
 ## Developing
