@@ -10,3 +10,7 @@ In each of the databases, the following tables are created:
 ## `runs`
 
 This table's columns are defined [in `db.py`](https://github.com/cms-DQM/dqmsquare_mirror/blob/dev/db.py#L18)
+
+## `graphs`
+
+This table's columns are defined [in `db.py`](https://github.com/cms-DQM/dqmsquare_mirror/blob/dev/db.py#L27)
