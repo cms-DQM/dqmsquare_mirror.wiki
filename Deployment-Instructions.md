@@ -34,7 +34,7 @@
             3. `spec`->`storageClassName: standard`
             4. `spec`->`resources`->`requests`->`storage: 20Gi` Should be enough.
     4. Claim the PVC using the `cinder-storage-dqmgui.yaml` file by running `kubectl apply -f CMSKubernetes/kubernetes/cmsweb/storages/cinder-storage-dqmgui.yaml`
-    5. Copy [`k8_secret.yaml`](https://github.com/cms-DQM/dqmsquare_mirror/blob/dev/k8_secret.yaml) to your home directory. Edit the values accordingly.
+    5. Copy [`k8_secret.yaml`](https://github.com/cms-DQM/dqmsquare_mirror/blob/dev/k8_secret.yaml) to your home directory. Edit the values accordingly. The kubernetes cluster will need the values to be encrypted with `base64`, so, to avoid having to do it by hand, encrypt them following the procedure below:
         1. Use the [`k8_encrypt_secret.sh`](https://github.com/cms-DQM/dqmsquare_mirror/blob/dev/k8_encrypt_secret.sh) script to encrypt the values. It must be run in the same directory where `k8_secret.yaml` is: `bash k8_encrypt_secret.yaml <input file> <encrypted output file>`
         2. Apply the encrypted output file to the cluster: `kubectl apply -f <encrypted output file>`.  
     6. Check, with `kubectl get pods -n dqm | grep dqm-square-mirror`, if there are any running pods. If yes, delete the existing service by running: `kubectl delete -f CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`
