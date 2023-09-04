@@ -34,8 +34,9 @@
             3. `spec`->`storageClassName: standard`
             4. `spec`->`resources`->`requests`->`storage: 20Gi` Should be enough.
     4. Claim the PVC using the `cinder-storage-dqmgui.yaml` file by running `kubectl apply -f CMSKubernetes/kubernetes/cmsweb/storages/cinder-storage-dqmgui.yaml`
-    5. Create a file named `k8_secret.yaml` with the contents of [`k8_secret.yaml`](https://github.com/cms-DQM/dqmsquare_mirror/blob/master/k8_secret.yaml). It will store all the environment variables and secrets to pass to the container. 
-        1. For each key-value pair under `data`, replace each value with its `base64`-encoded equivalent by running it through `echo -n <value> | base64` (e.g. `production` should result in `cHJvZHVjdGlvbg==` so, in `k8_secret.yaml` write: `ENV: cHJvZHVjdGlvbg==`) (TODO: check if there is a script for that in `CMSKubernetes`).
+    5. Copy [`k8_secret.yaml`](https://github.com/cms-DQM/dqmsquare_mirror/blob/dev/k8_secret.yaml) to your home directory. Edit the values accordingly.
+        1. Use the [`k8_encrypt_secret.sh`](https://github.com/cms-DQM/dqmsquare_mirror/blob/dev/k8_encrypt_secret.sh) script to encrypt the values. It must be run in the same directory where `k8_secret.yaml` is: `bash k8_encrypt_secret.yaml <input file> <encrypted output file>`
+        2. Apply the encrypted output file to the cluster: `kubectl apply -f <encrypted output file>`.  
     6. Check, with `kubectl get pods -n dqm | grep dqm-square-mirror`, if there are any running pods. If yes, delete the existing service by running: `kubectl delete -f CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`
     7. Run the service deployment by running `kubectl apply -f CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`. The service should now be deployed on https://cmsweb-test4.cern.ch/dqm/dqm-square-k8/.
     
