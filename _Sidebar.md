@@ -12,6 +12,7 @@
 - [Database Structure](./Database-Structure)
 
 ## Developing
+- [Tests](./Tests)
 
 ## Deploying
 
