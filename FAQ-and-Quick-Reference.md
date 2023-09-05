@@ -7,7 +7,7 @@
         2. `robber1.log` (logs from `grabber.py` for production)
         3. `robber2.log` (logs from `grabber.py` for playback machines).
 - Are logs persisting?
-    - Yes, as the `/cinder/dqmsquare` claim is permanent storage, and is reused after redeployment. It's also where the Database is stored (TODO: Use DBoD instead!).
+    - Yes, as the `/cinder/dqmsquare` claim is permanent storage, and is reused after redeployment. 
 - Where is the source code?
     - It's in `/dqmsquare_mirror`.
 - Useful aliases:
