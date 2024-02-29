@@ -1,6 +1,6 @@
 # Configuration
 
-> **Warning**
+> [!WARNING]
 > TODO
 
 Configuration is based on environment variables, which can be configured either in the environment itself, or in an `.env` file in the root of the project. 
