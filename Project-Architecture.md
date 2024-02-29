@@ -1,4 +1,4 @@
 # Project Architecture
 
-> **Warning**
+> [!WARNING]
 > TODO
