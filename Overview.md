@@ -1,2 +1,2 @@
-> **Warning**
+> [!WARNING]
 > TODO
