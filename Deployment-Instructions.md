@@ -4,7 +4,7 @@
 
 ### Prerequisites
 
-- An LXPLUS8 session.
+- An LXPLUS session.
 - Access to the `dqm` CMSWEB kubernetes namespace (contact CMSWEB operators).
 - Subscription to the [Cloud Service](https://clouddocs.web.cern.ch/tutorial_using_a_browser/subscribe_to_the_cloud_service.html).
 - [The `users_config` repository](https://gitlab.cern.ch/cmsweb-k8s/users_config) cloned into your LXPLUS home folder. It contains CMSWEB kubernetes clusters configurations, so that you can connect to the clusters from the commandline. You will need to contact CMSWEB administrators to be given access.
