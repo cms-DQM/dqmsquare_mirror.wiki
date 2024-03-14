@@ -23,7 +23,7 @@
     export KUBECONFIG=$PWD/users_config/config.test4/config.cmsweb-test4
     ```
     2. Edit the file that defines the k8s service, `CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`: 
-        1. `spec`->`template`->`spec`->`containers`->`image` to be `registry.cern.ch/cmsweb/dqmsquare_mirror@sha256:<SHA256 you noted earlier>`. This will tell the Service which image to use.
+        1. `spec`->`template`->`spec`->`containers`->`image` to be `registry.cern.ch/cmsweb/dqmsquare_mirror@<SHA256 you noted earlier>`. This will tell the Service which image to use.
     3. Edit the file `CMSKubernetes/kubernetes/cmsweb/storages/cinder-storage-dqmgui.yaml` to configure the PVC (Persistent Volume Claim):
         1. Under `kind: StorageClass`:
             1. `metadata`->`name: standard`
