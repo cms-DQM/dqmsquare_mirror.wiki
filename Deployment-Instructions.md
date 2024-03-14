@@ -12,13 +12,13 @@
 - [The `dqmsquare_mirror` repository](https://github.com/cms-DQM/dqmsquare_mirror) also cloned into your LXPLUS home folder, so that you can use some of the kubernetes configuration files that exist there.
 
 ### Procedure for deploying on `test4` (DQM) cluster:
-1. Build the docker image on your own computer:
+1. **On your own computer,** build the image:
     1. `cd` into the base directory of your clone of the DQM square mirror source code.
     2. `sudo docker login registry.cern.ch`. You can find your login secret by going to [the registry](https://registry.cern.ch), clicking on your profile and copying the CLI Secret.
     3. `sudo docker build --network=host -t registry.cern.ch/cmsweb/dqmsquare_mirror:<version tag> .`
     4. `sudo docker push registry.cern.ch/cmsweb/dqmsquare_mirror:<version tag>`
     5. Note the SHA256 digest when the push is successful (`sha256:<alphanumeric string>`).
-1. Run the deployment from `lxplus8`:
+1. **On LXPLUS,** deploy:
     1. Get an openstack token and configure `kubectl` with the appropriate file:
     ```bash
     export OS_TOKEN=$(openstack token issue -c id -f value)
