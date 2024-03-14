@@ -24,7 +24,7 @@
     ```
     2. Edit the file that defines the k8s service, `CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`: 
         1. `spec`->`template`->`spec`->`containers`->`image` to be `registry.cern.ch/cmsweb/dqmsquare_mirror@sha256:<alphanumeric string>`. This will tell the Service which image to use.
-    3. [Only needed on first deployment] Edit the file `CMSKubernetes/kubernetes/cmsweb/storages/cinder-storage-dqmgui.yaml` to configure the PVC (Persistent Volume Claim):
+    3. _[Only needed on first deployment]_ Edit the file `CMSKubernetes/kubernetes/cmsweb/storages/cinder-storage-dqmgui.yaml` to configure the PVC (Persistent Volume Claim):
         1. Under `kind: StorageClass`:
             1. `metadata`->`name: standard`
             2. `metadata`->`namespace: dqmgui`
@@ -33,8 +33,8 @@
             2. Remove any `cpio1` related entry under `metadata`->`annotations`.
             3. `spec`->`storageClassName: standard`
             4. `spec`->`resources`->`requests`->`storage: 20Gi` Should be enough.
-    4. [Only needed on first deployment] Claim the PVC using the `cinder-storage-dqmgui.yaml` file by running `kubectl apply -f CMSKubernetes/kubernetes/cmsweb/storages/cinder-storage-dqmgui.yaml`
-    5. [Only needed on first deployment, or when changing a value in the secret] Copy [`k8_secret.yaml`](https://github.com/cms-DQM/dqmsquare_mirror/blob/dev/k8_secret.yaml) to your home directory. Edit the values accordingly. The kubernetes cluster will need the values to be encrypted with `base64`, so, to avoid having to do it by hand, encrypt them following the procedure below:
+    4. _[Only needed on first deployment]_ Claim the PVC using the `cinder-storage-dqmgui.yaml` file by running `kubectl apply -f CMSKubernetes/kubernetes/cmsweb/storages/cinder-storage-dqmgui.yaml`
+    5. _[Only needed on first deployment, or when changing a value in the secret]_ Copy [`k8_secret.yaml`](https://github.com/cms-DQM/dqmsquare_mirror/blob/dev/k8_secret.yaml) to your home directory. Edit the values accordingly. The kubernetes cluster will need the values to be encrypted with `base64`, so, to avoid having to do it by hand, encrypt them following the procedure below:
         1. Use the [`k8_encrypt_secret.sh`](https://github.com/cms-DQM/dqmsquare_mirror/blob/dev/k8_encrypt_secret.sh) script to encrypt the values in `k8_secret.yaml`: `bash dqmsquare_mirror/k8_encrypt_secret.yaml $PWD/<input file> $PWD/<encrypted output file>`
         2. Delete, if any, existing secrets: `kubectl delete -f <encrypted output file>` (This will look for a secret of the appropriate name in the cluster and delete it; it will not delete the secrets file itself).
         3. Apply the encrypted output file to the cluster: `kubectl apply -f <encrypted output file>`.  
