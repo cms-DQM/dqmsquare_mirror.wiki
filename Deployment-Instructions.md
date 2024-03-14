@@ -13,11 +13,11 @@
 
 ### Procedure for deploying on `test4` (DQM) cluster:
 1. Build the docker image on your own computer:
-    0. `cd` into the base directory of your clone of the DQM square mirror source code.
-    1. `sudo docker login registry.cern.ch`. You can find your login secret by going to [the registry](https://registry.cern.ch), clicking on your profile and copying the CLI Secret.
-    2. `sudo docker build --network=host -t registry.cern.ch/cmsweb/dqmsquare_mirror:<version tag> .`
-    3. `sudo docker push registry.cern.ch/cmsweb/dqmsquare_mirror:<version tag>`
-    4. Note the SHA256 digest when the push is successful (`sha256:<alphanumeric string>`).
+    1. `cd` into the base directory of your clone of the DQM square mirror source code.
+    2. `sudo docker login registry.cern.ch`. You can find your login secret by going to [the registry](https://registry.cern.ch), clicking on your profile and copying the CLI Secret.
+    3. `sudo docker build --network=host -t registry.cern.ch/cmsweb/dqmsquare_mirror:<version tag> .`
+    4. `sudo docker push registry.cern.ch/cmsweb/dqmsquare_mirror:<version tag>`
+    5. Note the SHA256 digest when the push is successful (`sha256:<alphanumeric string>`).
 1. Run the deployment from `lxplus8`:
     1. Get an openstack token and configure `kubectl` with the appropriate file:
     ```bash
