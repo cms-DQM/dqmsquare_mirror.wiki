@@ -1,8 +1,6 @@
-# Deployment Instructions
+# CMSWEB kubernetes
 
-## CMSWEB kubernetes
-
-### Prerequisites
+## Prerequisites
 
 - An LXPLUS session.
 - Access to the `dqm` CMSWEB kubernetes namespace (contact CMSWEB operators).
@@ -11,7 +9,7 @@
 - [The `CMSKubernetes` repository](https://github.com/dmwm/CMSKubernetes/) also cloned into your LXPLUS home folder. It contains the kubernetes `Service` definition for DQM^2 Mirror, among other things. 
 - [The `dqmsquare_mirror` repository](https://github.com/cms-DQM/dqmsquare_mirror) also cloned into your LXPLUS home folder, so that you can use some of the kubernetes configuration files that exist there.
 
-### Procedure for deploying on `test4` (DQM) cluster:
+## Procedure for deploying on `test4` (DQM) cluster:
 1. **On your own computer,** build the image:
     1. `cd` into the base directory of your clone of the DQM square mirror source code.
     2. `sudo docker login registry.cern.ch`. You can find your login secret by going to [the registry](https://registry.cern.ch), clicking on your profile and copying the CLI Secret.
