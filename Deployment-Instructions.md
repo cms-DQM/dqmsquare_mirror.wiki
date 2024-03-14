@@ -41,7 +41,7 @@
         2. Delete, if any, existing secrets: `kubectl delete -f <encrypted output file>` (This will look for a secret of the appropriate name in the cluster and delete it; it will not delete the secrets file itself).
         3. Apply the encrypted output file to the cluster: `kubectl apply -f <encrypted output file>`.  
     6. Check, with `kubectl get pods -n dqm | grep dqm-square-mirror`, if there are any running pods. If yes, delete the existing service by running: `kubectl delete -f CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`
-    7. Run the service deployment by running `kubectl apply -f CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`. The service should now be deployed on https://cmsweb-test4.cern.ch/dqm/dqm-square-k8/.
+    7. Run the service deployment by running `kubectl apply -f CMSKubernetes/kubernetes/cmsweb/services/dqmsquare.yaml`. The service should now be deployed on https://cmsweb-test4.cern.ch/dqm/dqm-square/.
     
 
     
