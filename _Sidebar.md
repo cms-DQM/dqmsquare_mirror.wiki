@@ -16,7 +16,7 @@
 
 ## Deploying
 
-- [Instructions](./Deployment-Instructions)
+- [Procedure](./Deployment-Instructions)
 
 
 
