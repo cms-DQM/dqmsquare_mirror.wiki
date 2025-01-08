@@ -4,13 +4,13 @@
 - Where can I find the logs?
     - `/cinder/dqmsquare/log` contains: 
         1. `server.log` (web server)
-        2. `robber1.log` (logs from `grabber.py` for production)
-        3. `robber2.log` (logs from `grabber.py` for playback machines).
+        2. `grabber_production.log` (logs from `grabber.py` for production)
+        3. `grabber_playback.log` (logs from `grabber.py` for playback machines).
 - Are logs persisting?
     - Yes, as the `/cinder/dqmsquare` claim is permanent storage, and is reused after redeployment. 
-- Where is the source code?
+- Where in the pod is the source code located?
     - It's in `/dqmsquare_mirror`.
-- Useful aliases:
+- Useful aliases to use for managing the deployment from LXPLUS:
  ```bash
  alias ll='ls -alF --color=auto'
  alias k='kubectl'
